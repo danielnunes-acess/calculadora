@@ -3,6 +3,8 @@ import customtkinter as ctk
 from datetime import datetime
 import pyperclip
 
+APP_VERSION = "1.0.0"
+
 # Configurações globais de aparência
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
@@ -11,7 +13,7 @@ class CalculadoraFinanceira(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("Calculadora Financeira - d@niel.nunes 26-08-2026 review1!")
+        self.title(f"Calculadora Financeira v{APP_VERSION}")
         self.geometry("420x650")
         self.resizable(False, False)
 
@@ -21,7 +23,7 @@ class CalculadoraFinanceira(ctk.CTk):
 
         self.title_label = ctk.CTkLabel(
             self.header_frame, 
-            text="CALCULADORA FINANCEIRA", 
+            text=f"CALCULADORA FINANCEIRA  •  v{APP_VERSION}", 
             font=ctk.CTkFont(size=18, weight="bold"),
             text_color="#4A90E2"
         )
@@ -49,7 +51,7 @@ class CalculadoraFinanceira(ctk.CTk):
         self.bind("<Key>", self.on_key_press)
 
         # Rodapé
-        self.footer = ctk.CTkLabel(self, text="© Calculadora Cobrança - d@niel build1!", font=ctk.CTkFont(size=10), text_color="gray")
+        self.footer = ctk.CTkLabel(self, text=f"Calculadora Financeira · v{APP_VERSION}", font=ctk.CTkFont(size=10), text_color="gray")
         self.footer.pack(side="bottom", pady=5)
 
     def on_key_press(self, event):
